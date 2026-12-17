@@ -7,7 +7,9 @@ Sitio estático (HTML, CSS y JS, sin build). Se publica en Vercel desde GitHub.
 - `css/styles.css`: estilos y temas (oscuro por defecto, claro opcional).
 - `js/data.js`: **los trabajos**. Para agregar, quitar o editar un trabajo, se toca solo este archivo.
 - `js/main.js`: intro, idioma, tema, lista de cues, reproductor y animaciones.
-- `img/`: fotos en WebP (480/720/960) y logos.
+- `img/`: fotos del hero en WebP, logos, póster del video y espectrogramas (`img/spec/`).
+- `video/monitor-redesign.mp4`: rediseño sonoro de *Monitor* (720p, H.264 + AAC 192k).
+- `tools/muestras.py`: genera los archivos de una muestra antes/después (no se publica en Vercel).
 - `audio/`: muestras de audio (ver `audio/LEEME.txt`).
 - `cv/federico-fernandez-cv.pdf`: CV comprimido.
 
@@ -15,6 +17,11 @@ Sitio estático (HTML, CSS y JS, sin build). Se publica en Vercel desde GitHub.
 1. Copiar el MP3 a `audio/` (128–192 kbps, idealmente menos de 1 MB).
 2. En `js/data.js`, completar `audio: 'audio/archivo.mp3'` en el trabajo correspondiente.
 La onda se calcula sola a partir del audio real.
+
+## Muestras antes / después
+Cada muestra son dos audios del MISMO fragmento (original y limpio), alineados y de la misma duración.
+1. `python tools/muestras.py 03 "original.wav" "limpio.wav"` (necesita Python con numpy y Pillow, y ffmpeg).
+2. Copiar a `window.FF_SAMPLES` en `js/data.js` una entrada nueva con las rutas y el piso de ruido que imprime el script.
 
 ## Dominio
 Hoy está puesto `federicofernandez.com.ar`. Si el dominio es otro, hay que reemplazarlo en

@@ -76,3 +76,26 @@ window.FF_PROJECTS = [
     lang: 'ES/EN', audio: null, link: null
   }
 ];
+
+/*
+  MUESTRAS ANTES / DESPUÉS — editá acá.
+  Cada muestra necesita dos audios del MISMO fragmento, alineados (original y limpio),
+  y sus espectrogramas en img/spec/ (se generan con el script del README).
+  floor: piso de ruido medido en dBFS [original, limpio].
+*/
+window.FF_SAMPLES = [
+  {
+    id: '01', title: ['Muestra 01', 'Sample 01'],
+    tag: ['Diálogo · limpieza de ruido', 'Dialogue · noise cleanup'],
+    a: 'audio/muestra-01-original.mp3', b: 'audio/muestra-01-limpio.mp3',
+    specA: 'img/spec/muestra-01-original.webp', specB: 'img/spec/muestra-01-limpio.webp',
+    floor: [-34.5, -63.0], dur: 30
+  },
+  {
+    id: '02', title: ['Muestra 02', 'Sample 02'],
+    tag: ['Diálogo · limpieza de ruido', 'Dialogue · noise cleanup'],
+    a: 'audio/muestra-02-original.mp3', b: 'audio/muestra-02-limpio.mp3',
+    specA: 'img/spec/muestra-02-original.webp', specB: 'img/spec/muestra-02-limpio.webp',
+    floor: [-37.9, -64.4], dur: 30
+  }
+];
