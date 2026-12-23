@@ -9,6 +9,7 @@ Sitio estático (HTML, CSS y JS, sin build). Se publica en Vercel desde GitHub.
 - `js/main.js`: intro, idioma, tema, lista de cues, reproductor y animaciones.
 - `img/`: fotos del hero en WebP, logos, póster del video y espectrogramas (`img/spec/`).
 - `video/monitor-redesign.mp4`: rediseño sonoro de *Monitor* (720p, H.264 + AAC 192k).
+- `media/trabajos/`: videos (MP4 + portada JPG) y fotos de cada trabajo, y las dos fotos de "En el estudio". Se cargan en `js/data.js` con el campo `media` de cada trabajo.
 - `tools/muestras.py`: genera los archivos de una muestra antes/después (no se publica en Vercel).
 - `audio/`: muestras de audio (ver `audio/LEEME.txt`).
 - `cv/federico-fernandez-cv.pdf`: CV comprimido.

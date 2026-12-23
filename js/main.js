@@ -42,6 +42,7 @@
       if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
       el.innerHTML = LG ? el.dataset.en : el.dataset.es;
     });
+    $$('[data-en-alt]').forEach(function (el) { if (el.dataset.esAlt === undefined) el.dataset.esAlt = el.alt; el.alt = LG ? el.dataset.enAlt : el.dataset.esAlt; });
     $$('[data-en-label]').forEach(function (el) { el.setAttribute('aria-label', LG ? el.dataset.enLabel : el.dataset.esLabel); });
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.l === 'en') === !!LG)); });
     document.title = META.title[LG];
@@ -170,8 +171,54 @@
   /* ---------- lista de cues ---------- */
   var openIdx = 0, box = $('#cues');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var MEDIA = 'media/trabajos/', sel = {};
+  function matLabel(nv, nf) {
+    var a = [];
+    if (nv) a.push(nv + (LG ? (nv > 1 ? ' videos' : ' video') : (nv > 1 ? ' videos' : ' video')));
+    if (nf) a.push(nf + (LG ? (nf > 1 ? ' photos' : ' photo') : (nf > 1 ? ' fotos' : ' foto')));
+    return a.join(', ');
+  }
+  function sndLabel(b, on) {
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? (LG ? 'Playing' : 'Sonando') : (LG ? 'Listen' : 'Escuchar');
+  }
+  function muteWorks(exceptVid) {
+    $$('#cues video').forEach(function (v) {
+      if (v === exceptVid) return;
+      if (!v.muted) { v.muted = true; var b = $('.snd', v.parentNode); if (b) sndLabel(b, false); }
+    });
+  }
+  function pauseWorks() { $$('#cues video').forEach(function (v) { v.pause(); }); }
+  function showMedia(el, i, j) {
+    var p = P[i], x = p.media[j], st = $('.stage', el); sel[i] = j;
+    $$('.thumbs button', el).forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.j === j)); });
+    var wh = x.ar.split('/').map(Number), tall = wh[1] > wh[0];
+    st.style.aspectRatio = x.ar;
+    st.style.width = tall ? 'min(100%, calc(min(70vh, 640px) * ' + (wh[0] / wh[1]).toFixed(4) + '))' : '100%';
+    st.classList.toggle('tall', tall);
+    var lab = T(x.l), slate = '<span class="slate" aria-hidden="true">' + esc(p.code) + '-' + (i < 9 ? '0' : '') + (i + 1) + ' · ' + esc(lab.toUpperCase()) + '</span>';
+    pauseWorks();
+    if (x.v) {
+      st.innerHTML = '<video src="' + MEDIA + esc(x.v) + '.mp4" poster="' + MEDIA + esc(x.v) + '.jpg" muted loop playsinline preload="metadata" aria-label="' + esc(T(p.title) + ' · ' + lab) + '"></video>' + slate +
+        (x.mute ? '<span class="mute">' + (LG ? 'NO AUDIO' : 'SIN AUDIO') + '</span>' : '<button type="button" class="snd" aria-pressed="false"></button>');
+      var v = $('video', st), b = $('.snd', st);
+      if (!RM.matches && worksVis) v.play().catch(function () {});
+      if (b) {
+        sndLabel(b, false);
+        b.addEventListener('click', function () {
+          if (v.muted) { stopOthers('trabajo'); muteWorks(v); v.muted = false; v.currentTime = 0; v.play().catch(function () {}); sndLabel(b, true); }
+          else { v.muted = true; sndLabel(b, false); if (RM.matches) v.pause(); }
+        });
+      }
+    } else {
+      st.innerHTML = '<img src="' + MEDIA + esc(x.i) + '" alt="' + esc(T(p.title) + ' · ' + lab) + '">' + slate;
+    }
+    var ml = $('.mlbl', el); if (ml) ml.textContent = lab;
+  }
+  var worksVis = false;
   function renderCues() {
     if (!box) return;
+    pauseWorks();
     if (ro) ro.disconnect();
     box.innerHTML = '';
     $('#cueCount').textContent = P.length + ' cues';
@@ -179,20 +226,29 @@
       var o = openIdx === i, id = 'cue-' + i;
       var audio = p.audio ? '<div class="au"><div class="wv"><canvas data-seed="' + (i * 13 + 7) + '" data-src="' + esc(p.audio) + '" data-prog="0"></canvas><input type="range" min="0" max="1000" value="0" aria-label="' + (LG ? 'Seek in sample' : 'Avanzar en la muestra') + '"></div><div class="act"><button type="button" class="play" aria-pressed="false" aria-label="' + (LG ? 'Play' : 'Reproducir') + '"></button><span class="time">0:00</span><span>' + (LG ? 'Sample' : 'Muestra') + ' · ' + esc(T(p.title)) + '</span></div></div>' : '';
       var link = p.link ? '<a class="xlink" href="' + esc(p.link[1]) + '" target="_blank" rel="noopener">' + esc(p.link[0]) + ' ↗</a>' : '';
+      var md = p.media || [], nv = md.filter(function (x) { return x.v; }).length, nf = md.length - nv;
+      var badge = md.length ? '<em class="mat" aria-label="' + esc(matLabel(nv, nf)) + '">' + (nv ? '▶ ' + nv : '') + (nv && nf ? ' · ' : '') + (nf ? '▣ ' + nf : '') + '</em>' : '';
+      var viewer = md.length ? '<div class="mv"><div class="stage"></div>' + (md.length > 1 ? '<div class="thumbs" role="group" aria-label="' + (LG ? 'Material' : 'Material') + '">' + md.map(function (x, j) {
+        return '<button type="button" data-j="' + j + '" aria-pressed="false" aria-label="' + esc(T(x.l)) + '"><img src="' + MEDIA + esc(x.v ? x.v + '.jpg' : x.i) + '" alt="" loading="lazy"><i aria-hidden="true">' + (x.v ? '▶' : '▣') + '</i></button>';
+      }).join('') + '</div>' : '') + '</div>' : '';
       var el = document.createElement('div'); el.className = 'cue';
       el.innerHTML =
         '<h3 style="margin:0;font:inherit"><button type="button" class="rowb" aria-expanded="' + o + '" aria-controls="' + id + '">' +
         '<span class="n">' + esc(p.code) + '-' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
-        '<span class="pt">' + esc(T(p.title)) + '<i aria-hidden="true"></i></span>' +
+        '<span class="pt">' + esc(T(p.title)) + badge + '<i aria-hidden="true"></i></span>' +
         '<span class="st">' + esc(T(p.studio)) + '</span>' +
         '<span class="ta">' + esc(T(p.role)) + '</span>' +
         '<span class="lg">' + esc(p.lang) + '</span></button></h3>' +
-        '<div class="xp' + (o ? ' open' : '') + '" id="' + id + '" role="region"><div><div class="xin' + (p.audio ? '' : ' solo') + '">' +
-        '<p>' + esc(T(p.desc)) + '<span class="via">' + esc(T(p.role)) + ' · ' + esc(T(p.via)) + '</span>' + link + '</p>' + audio +
+        '<div class="xp' + (o ? ' open' : '') + '" id="' + id + '" role="region"><div><div class="xin' + (md.length ? ' has-media' : (p.audio ? '' : ' solo')) + '">' + viewer +
+        '<p>' + esc(T(p.desc)) + '<span class="via">' + esc(T(p.role)) + ' · ' + esc(T(p.via)) + '</span>' + (md.length ? '<span class="mlbl"></span>' : '') + link + '</p>' + audio +
         '</div></div></div>';
       box.appendChild(el);
       $('.rowb', el).addEventListener('click', function () { toggle(i); });
       if (p.audio) bindPlayer(el, p);
+      if (md.length) {
+        $$('.thumbs button', el).forEach(function (b) { b.addEventListener('click', function () { showMedia(el, i, +b.dataset.j); }); });
+        if (o) showMedia(el, i, sel[i] || 0);
+      }
     });
     $$('#cues canvas').forEach(function (c) { if (ro) ro.observe(c); });
     if (P[openIdx] && P[openIdx].audio) loadPeaks(P[openIdx].audio, $$('.cue')[openIdx].querySelector('canvas'));
@@ -204,6 +260,7 @@
       $('.rowb', c).setAttribute('aria-expanded', String(o));
       $('.xp', c).classList.toggle('open', o);
       if (o && P[j].audio) { var cv = $('canvas', c); setTimeout(function () { drawWave(cv); loadPeaks(P[j].audio, cv); }, 60); }
+      if (P[j].media) { if (o) showMedia(c, j, sel[j] || 0); else $$('video', c).forEach(function (v) { v.pause(); v.muted = true; }); }
     });
     if (AU.on) AU.tone(DOREMI[i % 3] * 2, { d: .2, type: 'sine', g: .04 });
   }
@@ -318,6 +375,7 @@
     cards.forEach(function (c) { if (c !== keep && c.playing) abStop(c); });
     if (keep !== 'player' && !player.paused) player.pause();
     if (keep !== 'video' && vid && !vid.paused) vid.pause();
+    if (keep !== 'trabajo') muteWorks(null);
   }
   function abStart(c) {
     var ctx = abCtx(); if (!ctx) return;
@@ -395,6 +453,12 @@
     window.addEventListener('resize', function () { cards.forEach(draw); });
   }
   buildAB();
+  if ('IntersectionObserver' in window && box) {
+    new IntersectionObserver(function (es) {
+      worksVis = es[0].isIntersecting;
+      $$('#cues .xp.open video').forEach(function (v) { if (worksVis && !RM.matches) v.play().catch(function () {}); else if (!worksVis) v.pause(); });
+    }, { rootMargin: '100px 0px' }).observe(box);
+  } else worksVis = true;
   player.addEventListener('play', function () { stopOthers('player'); });
   if (vid) {
     var rdPlay = $('#rdPlay');

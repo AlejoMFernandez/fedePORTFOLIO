@@ -1,68 +1,94 @@
 /*
   TRABAJOS DE FEDE — editá acá.
   Cada texto va como [español, inglés].
-  audio: ruta al archivo en /audio (mp3 u ogg, ideal < 1 MB). Si es null, no se muestra reproductor.
+  audio: ruta a un audio de muestra (mp3) o null.
   link: [texto visible, url] o null.
+  media: material que se ve al abrir la fila (archivos en media/trabajos/).
+    { v: 'nombre' }  → video nombre.mp4 con portada nombre.jpg
+    { i: 'archivo.webp' } → foto
+    ar: relación de aspecto ('9/16', '16/9'…), l: rótulo [es, en], mute: 1 si el clip no tiene audio útil.
 */
 window.FF_PROJECTS = [
-  {
-    code: 'DIA', title: ['Mafalda', 'Mafalda'],
-    studio: ['Mundoloco CGI', 'Mundoloco CGI'],
-    via: ['Producción para Netflix', 'Production for Netflix'],
-    role: ['Selección y edición de tomas de diálogo', 'Dialogue take selection & editing'],
-    desc: [
-      'Asistente de audio en rodaje junto a Juan José Campanella: feedback para elegir tomas y retomas, y registro detallado para la postproducción.',
-      'On-set audio assistant alongside Juan José Campanella: feedback on takes and retakes, plus detailed logging for post-production.'
-    ],
-    lang: 'ES', audio: null,
-    link: ['netflix.com', 'https://www.netflix.com/ar-en/']
-  },
-  {
-    code: 'DIA', title: ['Mini Beat Power Rockers', 'Mini Beat Power Rockers'],
-    studio: ['Mundoloco CGI', 'Mundoloco CGI'],
-    via: ['Con Discovery · 3 temporadas', 'With Discovery · 3 seasons'],
-    role: ['Diálogos ES/EN y diseño sonoro', 'ES/EN dialogue & sound design'],
-    desc: [
-      'Grabación, edición y postproducción de diálogos en español e inglés durante tres temporadas, más diseño sonoro para distintos contenidos de la producción.',
-      'Recording, editing and post-production of Spanish and English dialogue across three seasons, plus sound design for several pieces of the production.'
-    ],
-    lang: 'ES/EN', audio: null,
-    link: ['mundolococgi.com', 'https://mundolococgi.com/portfolio/minibeat/']
-  },
   {
     code: 'DIA', title: ['Underdogs United', 'Underdogs United'],
     studio: ['Mundoloco CGI', 'Mundoloco CGI'],
     via: ['Con Discovery', 'With Discovery'],
-    role: ['Edición y postproducción de diálogos', 'Dialogue editing & post-production'],
+    role: ['Grabación y edición de diálogos', 'Dialogue recording & editing'],
     desc: [
-      'Edición y postproducción de diálogos para la serie, con preparación y tratamiento de material en español e inglés.',
-      'Dialogue editing and post-production for the series, preparing and treating Spanish and English material.'
+      'Grabación y edición de diálogos para la serie animada, y parte del diseño sonoro.',
+      'Dialogue recording and editing for the animated series, plus some sound design.'
     ],
     lang: 'ES/EN', audio: null,
-    link: ['mundolococgi.com', 'https://mundolococgi.com/portfolio/underdogs-united/']
+    link: ['mundolococgi.com', 'https://mundolococgi.com/portfolio/underdogs-united/'],
+    media: [
+      { v: 'underdogs', ar: '9/16', l: ['Cabina · toma', 'Booth · take'] },
+      { i: 'f_underdogs.webp', ar: '9/16', l: ['Cabina', 'Recording booth'] }
+    ]
   },
   {
     code: 'FOL', title: ['The Warriors Within 2', 'The Warriors Within 2'],
     studio: ["Tauro's Sound", "Tauro's Sound"],
     via: ['Largometraje · China', 'Feature film · China'],
-    role: ['Foley spotting', 'Foley spotting'],
+    role: ['Sesión de spotting para Foley', 'Foley spotting session'],
     desc: [
-      'Spotting detallado de Foley: marcar cada acción en pantalla que necesitaba Foley para facilitar la grabación y la edición, con colaboración presencial en las sesiones para ajustar cues.',
-      'Detailed Foley spotting: marking every on-screen action that needed Foley to streamline recording and editing, collaborating on site during sessions to refine cues.'
+      'Marcado de cues de Foley sobre el capítulo, con colaboración presencial en las sesiones de grabación para ajustar cues.',
+      'Spotting Foley cues against the episode, collaborating on site during recording sessions to refine cues.'
     ],
     lang: '—', audio: null,
-    link: ['IMDb', 'https://www.imdb.com/title/tt29406775/']
+    link: ['IMDb', 'https://www.imdb.com/title/tt29406775/'],
+    media: [
+      { v: 'warriors', ar: '16/9', l: ['Spotting · Foley', 'Spotting · Foley'], mute: 1 }
+    ]
+  },
+  {
+    code: 'DIA', title: ['Mafalda', 'Mafalda'],
+    studio: ['Mundoloco CGI', 'Mundoloco CGI'],
+    via: ['Producción para Netflix', 'Production for Netflix'],
+    role: ['Asistencia de sonido en set', 'On-set sound assistant'],
+    desc: [
+      'Asistencia a Juan José Campanella en set: feedback de audio para la selección de tomas y retomas, y logging detallado para la posproducción.',
+      'Assisted Juan José Campanella on set, providing audio feedback for take selection and retakes, while maintaining detailed logging for post-production.'
+    ],
+    lang: 'ES', audio: null,
+    link: ['netflix.com', 'https://www.netflix.com/ar-en/'],
+    media: [
+      { i: 'f_campanella.webp', ar: '2053/1792', l: ['Con J. J. Campanella', 'With J. J. Campanella'] },
+      { v: 'mafalda', ar: '16/9', l: ['Sala de grabación', 'Recording stage'], mute: 1 }
+    ]
+  },
+  {
+    code: 'DIA', title: ['Mini Beat Power Rockers', 'Mini Beat Power Rockers'],
+    studio: ['Mundoloco CGI', 'Mundoloco CGI'],
+    via: ['Con Discovery · 3 temporadas · obra de teatro', 'With Discovery · 3 seasons · stage show'],
+    role: ['Diálogos y diseño sonoro · serie y obra', 'Dialogue & sound design · series and stage show'],
+    desc: [
+      'Serie animada: grabación y edición de diálogos, y parte del diseño sonoro. Obra de teatro: grabación y edición de diálogos para la preproducción, control de sonido en las pruebas de sala y ajustes de audio posteriores.',
+      'Animated series: dialogue recording and editing, plus some sound design. Stage show: dialogue recording and editing for pre-production, sound checks during venue tests and later audio fixes.'
+    ],
+    lang: 'ES/EN', audio: null,
+    link: ['mundolococgi.com', 'https://mundolococgi.com/portfolio/minibeat/'],
+    media: [
+      { i: 'f_minibeat.webp', ar: '16/9', l: ['Teatro Ópera Orbis Seguros · prueba de sonido y pantalla', 'Teatro Ópera Orbis Seguros · sound & screen check'] },
+      { i: 'f_minibeat_equipo.webp', ar: '4/3', l: ['Con el equipo', 'With the team'] }
+    ]
   },
   {
     code: 'LIVE', title: ['Sonido en vivo', 'Live sound'],
-    studio: ['Shows y eventos', 'Shows & events'],
-    via: ['Audio en vivo · Argentina', 'Live audio · Argentina'],
-    role: ['Operación y asistencia técnica', 'Operation & technical support'],
+    studio: ['DixSound', 'DixSound'],
+    via: ['Shows, teatro y producciones en vivo', 'Shows, theatre and live productions'],
+    role: ['Preproducción, armado y FOH', 'Pre-production, setup & FOH'],
     desc: [
-      'Operación y asistencia técnica de audio para shows, eventos, charlas y producciones en vivo: microfonía, mezcla y resolución de problemas técnicos.',
-      'Audio operation and technical support for shows, events, talks and live productions: miking, mixing and troubleshooting.'
+      'Preproducción, armado completo y operación de FOH en shows, teatro y producciones en vivo.',
+      'Pre-production, full setup and FOH operation for shows, theatre and live productions.'
     ],
-    lang: '—', audio: null, link: null
+    lang: '—', audio: null, link: null,
+    media: [
+      { v: 'vivo3', ar: '16/9', l: ['Galpón Céfiro · FOH', 'Galpón Céfiro · FOH'] },
+      { v: 'vivo2', ar: '9/16', l: ['Céfiro · show', 'Céfiro · show'] },
+      { i: 'f_sanmartin.webp', ar: '16/9', l: ['Teatro San Martín', 'Teatro San Martín'] },
+      { v: 'murga', ar: '16/9', l: ['Escenario · prueba', 'Stage · soundcheck'] },
+      { v: 'podcast', ar: '9/16', l: ['Podcast en vivo', 'Live podcast'] }
+    ]
   },
   {
     code: 'STU', title: ['DixSound', 'DixSound'],
