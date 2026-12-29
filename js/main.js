@@ -6,7 +6,10 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
   var P = window.FF_PROJECTS || [];
-  var LG = d.lang === 'en' ? 1 : 0;
+  var LG = d.lang === 'en' ? 1 : 0;              // lo define la página: / es español, /en es inglés
+  var ROOT = LG ? '../' : '';                      // la versión en inglés vive en /en
+  P.forEach(function (p) { if (p.audio) p.audio = ROOT + p.audio; });
+  (window.FF_SAMPLES || []).forEach(function (s) { ['a', 'b', 'specA', 'specB'].forEach(function (k) { s[k] = ROOT + s[k]; }); });
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -30,33 +33,7 @@
   var DOREMI = [523.25, 587.33, 659.25];
 
   /* ---------- idioma ---------- */
-  var META = {
-    title: ['Federico Fernández · Editor y postproductor de audio', 'Federico Fernández · Audio editor & post-production'],
-    desc: ['Federico Fernández, editor y postproductor de audio en Buenos Aires. Edición de diálogos, diseño sonoro y Foley para animación, cine y series. Mafalda, Mini Beat Power Rockers, Underdogs United.',
-           'Federico Fernández, audio editor and post-production engineer in Buenos Aires. Dialogue editing, sound design and Foley for animation, film and series. Mafalda, Mini Beat Power Rockers, Underdogs United.']
-  };
   var T = function (v) { return Array.isArray(v) ? v[LG] : v; };
-  function applyLang() {
-    d.lang = LG ? 'en' : 'es';
-    $$('[data-en]').forEach(function (el) {
-      if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
-      el.innerHTML = LG ? el.dataset.en : el.dataset.es;
-    });
-    $$('[data-en-alt]').forEach(function (el) { if (el.dataset.esAlt === undefined) el.dataset.esAlt = el.alt; el.alt = LG ? el.dataset.enAlt : el.dataset.esAlt; });
-    $$('[data-en-label]').forEach(function (el) { el.setAttribute('aria-label', LG ? el.dataset.enLabel : el.dataset.esLabel); });
-    $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.l === 'en') === !!LG)); });
-    document.title = META.title[LG];
-    var md = $('meta[name="description"]'); if (md) md.setAttribute('content', META.desc[LG]);
-    themeLabel();
-    renderCues();
-    if (typeof abLang === 'function' && cards) abLang();
-  }
-  $$('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var n = b.dataset.l === 'en' ? 1 : 0; if (n === LG) return;
-      LG = n; store.set('ff-lang', LG ? 'en' : 'es'); applyLang();
-    });
-  });
 
   /* ---------- tema ---------- */
   var themeBtn = $('#theme');
@@ -171,7 +148,7 @@
   /* ---------- lista de cues ---------- */
   var openIdx = 0, box = $('#cues');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var MEDIA = 'media/trabajos/', sel = {};
+  var MEDIA = ROOT + 'media/trabajos/', sel = {};
   function matLabel(nv, nf) {
     var a = [];
     if (nv) a.push(nv + (LG ? (nv > 1 ? ' videos' : ' video') : (nv > 1 ? ' videos' : ' video')));
@@ -348,7 +325,6 @@
       ? 'Spectrogram of ' + T(s.title) + '. The original shows background noise across the whole range; the cleaned version leaves only the voice.'
       : 'Espectrograma de ' + T(s.title) + '. El original muestra ruido de fondo en todo el rango; la versión limpia deja solo la voz.');
   }
-  function abLang() { cards.forEach(abText); }
   function setAbPlay(c, on) {
     var b = $('.play', c.el);
     b.setAttribute('aria-pressed', String(!!on));
@@ -414,6 +390,7 @@
   }
   function buildAB() {
     if (!absBox || !S.length) return;
+    absBox.innerHTML = '';
     S.forEach(function (s, i) {
       var el = document.createElement('article'); el.className = 'ab'; el.dataset.side = 'a';
       el.innerHTML =
@@ -507,5 +484,5 @@
   } else { ready(); }
 
   /* ---------- arranque ---------- */
-  if (LG) applyLang(); else { themeLabel(); renderCues(); }
+  themeLabel(); renderCues();
 })();

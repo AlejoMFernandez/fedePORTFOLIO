@@ -54,8 +54,8 @@ button{font:inherit;color:inherit}
 #theme:hover svg{transform:rotate(180deg)}
 #theme svg{transition:transform .5s var(--ease)}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font:700 11.5px/1 var(--f-c)}
-.lang button{border:0;background:transparent;color:var(--mut);padding:9px 10px;cursor:pointer;transition:background-color .25s,color .25s}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lang a{color:var(--mut);text-decoration:none;padding:9px 10px;transition:background-color .25s,color .25s}
+.lang a[aria-current]{background:var(--ink);color:var(--bg)}
 .menu-btn{display:none}
 
 /* ---------- hero (pantalla completa) ---------- */
@@ -382,7 +382,7 @@ footer .row a{text-underline-offset:4px}
   .brand span{font-size:15.5px}
   .brand{gap:9px}
   .logo{width:30px}
-  .lang button{padding:9px 8px}
+  .lang a{padding:9px 8px}
   .sv{grid-template-columns:1fr}
   .sv>div{border-right:0}
   .facts div{grid-template-columns:92px minmax(0,1fr)}

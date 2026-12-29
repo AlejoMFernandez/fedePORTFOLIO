@@ -24,9 +24,15 @@ Cada muestra son dos audios del MISMO fragmento (original y limpio), alineados y
 1. `python tools/muestras.py 03 "original.wav" "limpio.wav"` (necesita Python con numpy y Pillow, y ffmpeg).
 2. Copiar a `window.FF_SAMPLES` en `js/data.js` una entrada nueva con las rutas y el piso de ruido que imprime el script.
 
-## Dominio
-Hoy está puesto `federicofernandez.com.ar`. Si el dominio es otro, hay que reemplazarlo en
-`index.html` (canonical, og:url, og:image, JSON-LD), `robots.txt` y `sitemap.xml`.
+## SEO: Google, Bing e IA
+Dominio: `federicoafernandez.com.ar`. Español en `/`, inglés en `/en`.
+**Después de editar `index.html` o `js/data.js`, correr `node tools/seo.mjs`** (solo necesita Node). Regenera:
+- los bloques `<!-- seo:... -->` de `index.html` (título, metas, datos estructurados, trabajos y muestras en HTML para los bots que no ejecutan JavaScript),
+- `en/index.html` (no editarlo a mano: sale de los atributos `data-en`),
+- `sitemap.xml` y `llms.txt`.
+
+Perfiles nuevos (IMDb, Instagram, etc.): sumarlos en `PROFILES`, dentro de `tools/seo.mjs`.
+Si se cambia `css/styles.css` o los JS, subir el número `?v=` en `index.html` antes de correr el script.
 
 ## Probar en local
 Con XAMPP, abrir la carpeta desde `http://localhost/...`, o correr `python -m http.server` dentro de esta carpeta.
