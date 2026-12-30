@@ -18,7 +18,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://federicoafernandez.com.ar';
 const URLS = [SITE + '/', SITE + '/en'];
 const MAIL = 'Federicoafernandezs@gmail.com';
-const PROFILES = ['https://www.linkedin.com/in/federico-fernandez-954a44223']; // sumar IMDb, Instagram, etc.
+const PROFILES = ['https://www.linkedin.com/in/federico-fernandez-audio']; // sumar IMDb, Instagram, etc.
 
 const read = f => readFileSync(join(ROOT, f), 'utf8');
 const write = (f, s) => writeFileSync(join(ROOT, f), s);
@@ -104,6 +104,7 @@ en = en.replace(/<(\w+)((?:\s[^<>]*?)?)\sdata-en="([^"]*)"([^<>]*)>([\s\S]*?)<\/
 en = en.replace(/<[^<>]*\sdata-en-label="[^<>]*>/g, t => { const v = t.match(/data-en-label="([^"]*)"/)[1]; return t.replace(/aria-label="[^"]*"/, `aria-label="${v}"`).replace(/\sdata-(en|es)-label="[^"]*"/g, ''); });
 en = en.replace(/<[^<>]*\sdata-en-alt="[^<>]*>/g, t => { const v = t.match(/data-en-alt="([^"]*)"/)[1]; return t.replace(/\salt="[^"]*"/, ` alt="${v}"`).replace(/\sdata-en-alt="[^"]*"/, ''); });
 en = fillAll(en, 1);
+en = en.replace('cv/federico-fernandez-cv.pdf', 'cv/federico-fernandez-cv-en.pdf');
 en = en.replace(/\b(href|src|poster)="(?=(img|css|js|media|video|audio|cv)\/|favicon|apple-touch|site\.webmanifest)/g, '$1="../');
 if (/data-en[="-]/.test(en)) throw new Error('Quedó texto sin traducir en en/index.html');
 mkdirSync(join(ROOT, 'en'), { recursive: true });
@@ -126,7 +127,8 @@ También figura como Federico A. Fernández y con su estudio independiente, DixS
 - Mail: ${MAIL}
 - WhatsApp: +54 9 11 3033-5957
 - LinkedIn: ${PROFILES[0]}
-- CV: ${SITE}/cv/federico-fernandez-cv.pdf
+- CV en español: ${SITE}/cv/federico-fernandez-cv.pdf
+- Resume in English: ${SITE}/cv/federico-fernandez-cv-en.pdf
 
 ## Servicios
 

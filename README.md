@@ -12,7 +12,7 @@ Sitio estático (HTML, CSS y JS, sin build). Se publica en Vercel desde GitHub.
 - `media/trabajos/`: videos (MP4 + portada JPG) y fotos de cada trabajo, y las dos fotos de "En el estudio". Se cargan en `js/data.js` con el campo `media` de cada trabajo.
 - `tools/muestras.py`: genera los archivos de una muestra antes/después (no se publica en Vercel).
 - `audio/`: muestras de audio (ver `audio/LEEME.txt`).
-- `cv/federico-fernandez-cv.pdf`: CV comprimido.
+- `cv/federico-fernandez-cv.pdf` (español) y `cv/federico-fernandez-cv-en.pdf` (inglés): cada idioma del sitio descarga el suyo.
 
 ## Agregar audios
 1. Copiar el MP3 a `audio/` (128–192 kbps, idealmente menos de 1 MB).
