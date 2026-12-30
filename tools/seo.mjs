@@ -28,9 +28,9 @@ const ctx = { window: {} };
 vm.runInNewContext(read('js/data.js'), ctx);
 const P = ctx.window.FF_PROJECTS, S = ctx.window.FF_SAMPLES;
 
-const TITLE = ['Federico Fernández · Editor de audio y diseño sonoro en Buenos Aires', 'Federico Fernández · Dialogue Editor, Sound Design & Foley'];
-const DESC = ['Editor y postproductor de audio en Buenos Aires: edición de diálogos, diseño sonoro y Foley para animación, cine y series. Mafalda, Mini Beat Power Rockers.',
-  'Audio editor and post-production engineer in Buenos Aires: dialogue editing, sound design and Foley for animation, film and series. Spanish and English.'];
+const TITLE = ['Federico Fernández Valdés · Editor de audio y diseño sonoro', 'Federico Fernández Valdés · Dialogue Editor & Sound Designer'];
+const DESC = ['Federico Fernández Valdés, editor de diálogos y diseñador de sonido en Buenos Aires. Edición de diálogos, diseño sonoro y Foley para animación, cine y series.',
+  'Federico Fernández Valdés, dialogue editor and sound designer in Buenos Aires. Dialogue editing, sound design and Foley for animation, film and series.'];
 const JOB = ['Editor y postproductor de audio', 'Audio editor and post-production engineer'];
 const SERVICES = [
   ['Edición de diálogos', 'Dialogue editing', 'Limpieza, sincronización, edición y preparación de voces para audiovisual.', 'Cleaning, sync, editing and preparation of voices for audiovisual work.'],
@@ -41,21 +41,21 @@ const SERVICES = [
 
 const head = L => `<title>${esc(TITLE[L])}</title>
 <meta name="description" content="${esc(DESC[L])}">
-<meta name="author" content="Federico Fernández">
+<meta name="author" content="Federico Fernández Valdés">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="${URLS[L]}">
 <link rel="alternate" hreflang="es" href="${URLS[0]}">
 <link rel="alternate" hreflang="en" href="${URLS[1]}">
 <link rel="alternate" hreflang="x-default" href="${URLS[0]}">
 <meta property="og:type" content="profile">
-<meta property="og:site_name" content="Federico Fernández">
+<meta property="og:site_name" content="Federico Fernández Valdés">
 <meta property="og:title" content="${esc(TITLE[L])}">
 <meta property="og:description" content="${esc(DESC[L])}">
 <meta property="og:url" content="${URLS[L]}">
 <meta property="og:image" content="${SITE}/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc('Federico Fernández · ' + JOB[L])}">
+<meta property="og:image:alt" content="${esc('Federico Fernández Valdés · ' + JOB[L])}">
 <meta property="og:locale" content="${L ? 'en_US' : 'es_AR'}">
 <meta property="og:locale:alternate" content="${L ? 'es_AR' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
@@ -64,9 +64,9 @@ const head = L => `<title>${esc(TITLE[L])}</title>
 const jsonld = L => {
   const id = SITE + '/#federico';
   const g = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Federico Fernández', inLanguage: ['es-AR', 'en'], publisher: { '@id': id } },
+    { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Federico Fernández Valdés', inLanguage: ['es-AR', 'en'], publisher: { '@id': id } },
     { '@type': 'ProfilePage', '@id': URLS[L] + '#page', url: URLS[L], name: TITLE[L], description: DESC[L], inLanguage: L ? 'en' : 'es-AR', isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': id } },
-    { '@type': 'Person', '@id': id, name: 'Federico Fernández', alternateName: ['Federico A. Fernández', 'Fede Fernández', 'DixSound'],
+    { '@type': 'Person', '@id': id, name: 'Federico Fernández Valdés', alternateName: ['Federico Fernández', 'Federico A. Fernández', 'Fede Fernández', 'DixSound'],
       jobTitle: JOB[L], description: DESC[L], url: SITE + '/', image: SITE + '/img/hero-oscuro-1254.webp', email: 'mailto:' + MAIL, telephone: '+54 9 11 3033-5957',
       address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
       knowsLanguage: ['es', 'en'], knowsAbout: SERVICES.map(s => s[L]).concat(L ? ['Foley spotting', 'Live sound'] : ['Foley spotting', 'Sonido en vivo']),
@@ -74,7 +74,7 @@ const jsonld = L => {
       sameAs: PROFILES },
     { '@type': 'ItemList', '@id': URLS[L] + '#trabajos', name: L ? 'Selected work' : 'Trabajos', itemListElement: P.filter(p => p.link).map((p, i) => ({
       '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: p.title[L], url: p.link[1], description: `${p.role[L]} · ${p.studio[L]}. ${p.desc[L]}`, contributor: { '@id': id } } })) },
-    { '@type': 'VideoObject', name: L ? 'Monitor — sound redesign by Federico Fernández' : 'Monitor — rediseño sonoro de Federico Fernández',
+    { '@type': 'VideoObject', name: L ? 'Monitor — sound redesign by Federico Fernández Valdés' : 'Monitor — rediseño sonoro de Federico Fernández Valdés',
       description: L ? 'Sound redesign over Monitor, an animated horror short by Michael Berardini.' : 'Rediseño sonoro sobre Monitor, cortometraje animado de terror de Michael Berardini.',
       thumbnailUrl: SITE + '/img/monitor-poster.webp', contentUrl: SITE + '/video/monitor-redesign.mp4', uploadDate: '2026-12-17T12:00:00-03:00', duration: 'PT2M47S', contributor: { '@id': id } }
   ] };
@@ -116,11 +116,11 @@ const alt = `    <xhtml:link rel="alternate" hreflang="es" href="${URLS[0]}"/>\n
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${URLS.map(u => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${today}</lastmod>\n${alt}  </url>`).join('\n')}\n</urlset>\n`);
 
 // llms.txt
-write('llms.txt', `# Federico Fernández
+write('llms.txt', `# Federico Fernández Valdés
 
 > Editor y postproductor de audio en Buenos Aires, Argentina. Edición de diálogos, diseño sonoro y Foley para animación, cine y series, en español e inglés.
 
-También figura como Federico A. Fernández y con su estudio independiente, DixSound. Trabajó en producciones para Netflix y Discovery a través de Mundoloco CGI (no como proveedor directo de esas plataformas) y en Foley con Tauro's Sound.
+También figura como Federico Fernández o Federico A. Fernández, y con su estudio independiente, DixSound. Trabajó en producciones para Netflix y Discovery a través de Mundoloco CGI (no como proveedor directo de esas plataformas) y en Foley con Tauro's Sound.
 
 - Sitio en español: ${URLS[0]}
 - Site in English: ${URLS[1]}
@@ -147,6 +147,7 @@ ${S.map(s => `- ${s.title[0]} (${s.tag[0]}): [original](${SITE}/${s.a}), [limpio
 
 - Formación: producción musical en EMBA (3 años) y EMC (1 año).
 - Idiomas: español nativo, inglés profesional.
-- Trabaja en soporte audiovisual en Accenture y toma proyectos de audio de forma independiente.
+- Trabajó en soporte técnico audiovisual en Accenture (octubre de 2025 a octubre de 2026).
+- Disponibilidad inmediata para trabajo presencial, híbrido o remoto. También toma proyectos de audio de forma independiente.
 `);
 console.log('Listo: index.html, en/index.html, sitemap.xml y llms.txt');

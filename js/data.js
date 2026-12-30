@@ -12,7 +12,7 @@ window.FF_PROJECTS = [
   {
     code: 'DIA', title: ['Underdogs United', 'Underdogs United'],
     studio: ['Mundoloco CGI', 'Mundoloco CGI'],
-    via: ['Con Discovery', 'With Discovery'],
+    via: ['Con Discovery · 1 temporada', 'With Discovery · 1 season'],
     role: ['Grabación y edición de diálogos', 'Dialogue recording & editing'],
     desc: [
       'Grabación y edición de diálogos para la serie animada, y parte del diseño sonoro.',
@@ -59,7 +59,7 @@ window.FF_PROJECTS = [
   {
     code: 'DIA', title: ['Mini Beat Power Rockers', 'Mini Beat Power Rockers'],
     studio: ['Mundoloco CGI', 'Mundoloco CGI'],
-    via: ['Con Discovery · 3 temporadas · obra de teatro', 'With Discovery · 3 seasons · stage show'],
+    via: ['Con Discovery · 2 temporadas · obra de teatro', 'With Discovery · 2 seasons · stage show'],
     role: ['Diálogos y diseño sonoro · serie y obra', 'Dialogue & sound design · series and stage show'],
     desc: [
       'Serie animada: grabación y edición de diálogos, y parte del diseño sonoro. Obra de teatro: grabación y edición de diálogos para la preproducción, control de sonido en las pruebas de sala y ajustes de audio posteriores.',

@@ -379,7 +379,8 @@ footer .row a{text-underline-offset:4px}
   .hero-ph::after{height:55%;background:linear-gradient(transparent,var(--bg) 70%)}
 }
 @media (max-width:440px){
-  .brand span{font-size:15.5px}
+  .brand{white-space:normal;min-width:0}
+  .brand span{font-size:14.5px;line-height:1.1;max-width:9.5em}
   .brand{gap:9px}
   .logo{width:30px}
   .lang a{padding:9px 8px}

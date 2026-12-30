@@ -12,17 +12,6 @@
       ],
       "destination": "https://federicoafernandez.com.ar/:path*",
       "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.federicoafernandez.com.ar"
-        }
-      ],
-      "destination": "https://federicoafernandez.com.ar/:path*",
-      "permanent": true
     }
   ],
   "headers": [
